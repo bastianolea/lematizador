@@ -1,6 +1,6 @@
 
 
-# Lematizador
+# Lematizador <a href="https://bastianolea.github.io/lematizador/"><img src="man/figures/logo.png" align="right" height="180" alt="lematizador website" /></a>
 
 Un lematizador sencillo para el español en R: la función `lematizar()`
 convierte una o varias palabras (por ejemplo, *fueron*) en su *lema*
@@ -285,8 +285,8 @@ palabras
     10      6 fenómeno    
     # ℹ 15,204 more rows
 
-Ahora tenemos un corpus de 15214 palabras, que lematizaremos con la
-función `lematizar()`:
+Ahora tenemos un corpus de 15214 palabras, de las cuales 4222 son
+únicas. Lematizamos las palabras con la función `lematizar()`:
 
 ``` r
 library(lematizador)
@@ -307,7 +307,7 @@ lematizada <- palabras |>
 toc()
 ```
 
-    lematizando 15214 palabras: 0.111 sec elapsed
+    lematizando 15214 palabras: 0.232 sec elapsed
 
 ``` r
 lematizada |> 
@@ -330,6 +330,9 @@ lematizada |>
     # ℹ 6,212 more rows
 
 La operación tarda cerca de 0,1 segundo!
+
+Ahora el corpus lematizado tiene 2753 palabras únicas versus las 4222
+palabras originales.
 
 ## Fuentes
 

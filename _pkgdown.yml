@@ -1,4 +1,26 @@
 url: https://bastianolea.github.io/lematizador/
+lang: es
 template:
   bootstrap: 5
+  bootswatch: litera
+  theme: zenburn
+  bslib:
+    primary: "#965454"
+project:
+  render: ['*.qmd']
 
+authors:
+  "Bastián Olea Herrera":
+    href: "https://bastianolea.rbind.io"
+
+home:
+  links:
+  - text: Blog sobre análisis de datos con R
+    href: https://bastianolea.rbind.io/blog
+  - text: Análisis de texto con R
+    href: https://bastianolea.rbind.io/tags/análisis-de-texto
+  - text: Aprende a programar en R
+    href: https://bastianolea.github.io/aprende_r/
+
+
+#eecd8f
