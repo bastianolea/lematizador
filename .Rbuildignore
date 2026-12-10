@@ -6,7 +6,7 @@
 ^docs$
 ^pkgdown$
 ^\.github$
-.agents.md
+agents.md
 readme.qmd
 ^vignettes/articles$
 hex/*
