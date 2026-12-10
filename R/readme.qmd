@@ -1,0 +1,143 @@
+---
+format:
+  gfm:
+    output-file: README.md
+    preserve-yaml: false
+---
+
+## Lematizador
+
+Este paquete implementa un lematizador sencillo de palabras del castellano, basándose en los [diccionarios](https://datos.wordkers.com/formas/) de [Wordkers](https://wordkers.com), quienes también disponibilizan [una API que lematiza palabras](https://apifront.wordkers.com/#morfologia-lematizar), además de [muchas más APIs sobre palabras del español y más](https://apifront.wordkers.com).
+
+
+# 2. Una palabra --------------------------------------------------------------
+
+https://ciudadseva.com/texto/150-000-000/
+
+lematizar("fueron")
+
+
+# 3. Varias palabras ----------------------------------------------------------
+
+lematizar(c("decidieron", "pobladores", "casas", "pertenecían"))
+
+# Ignora mayúsculas y espacios; conserva los NA
+lematizar(c("Fueron", "  Días ", NA))
+
+
+# 4. Palabras desconocidas ----------------------------------------------------
+
+palabras <- c("comieron", "xyzzy")
+
+# Por defecto se devuelve la palabra original
+lematizar(palabras)
+
+# O NA, para detectar lo que no se pudo lematizar
+lematizar(palabras, tabla_lemas, desconocidas = "NA")
+
+# 6. Lematizar un texto -------------------------------------------------------
+
+library(tidytext)
+library(stopwords)
+
+texto <- "Arrasadas los vestigios,
+un mito nuevo se impondrá en el mundo.
+Romperemos con el pie la barrera del tiempo.
+Miles de arcoiris colorearán el cielo.
+En un mundo nuevo se abrirán
+las rosas y los sueños ensuciados por las rimas.
+Todo estará hecho
+para el placer
+de los niños grandes que somos.
+Inventaremos
+rosas nuevas,
+rosas de capitales con pétalos de plazas."
+
+tokens <- tibble(texto) |>
+  unnest_tokens(
+    input = texto,
+    output = palabra,
+    token = "words"
+  ) |>
+  filter_out(palabra %in% stopwords("spanish"))
+
+lematizado <- tokens |>
+  dplyr::mutate(lema = lematizar(palabra))
+
+lematizado |>
+  print(n = Inf)
+
+# Lemas más frecuentes
+lematizado |>
+  dplyr::count(lema, sort = TRUE)
+
+
+# ejemplo 2 ----
+
+texto <- "Y cuando el país iba a quedar sin aliento
+—cortado por el hambre—
+entonces,
+blandiendo el ariete hidráulico de los trenes,
+el transporte se puso en marcha.
+Las locomotoras, con su blanca barba al viento,
+combaten, el hambre cede,
+y los trenes cargados de trigo,
+empezaron a pasar por encima de su cuerpo,
+comiéndose los restos."
+
+tokens <- tibble(texto) |>
+  unnest_tokens(
+    input = texto,
+    output = palabra,
+    token = "words"
+  ) |>
+  filter_out(palabra %in% stopwords("spanish"))
+
+lematizado <- tokens |>
+  mutate(lema = lematizar(palabra))
+
+lematizado |>
+  print(n = Inf)
+
+
+texto <- "Hoy
+a la vista de todos obraremos milagros,
+nuestros propios milagros.
+Nos encabritamos
+si en tu nombre
+hay que batallar
+en medio del humo en el fragor del turno.
+Nuestras hazañas
+serán más difíciles que las del Creador
+que llenaba
+de cosas el vacío.
+No sólo tenemos que construir con imaginación nueva,
+sino también dinamitar lo viejo.
+¡Sed, danos de beber! ¡Hambre, aliméntanos! Ya es hora
+de llevar el cuerpo al combate."
+
+tokens <- tibble(texto) |>
+  unnest_tokens(
+    input = texto,
+    output = palabra,
+    token = "words"
+  ) |>
+  filter_out(palabra %in% stopwords("spanish"))
+
+lematizado <- tokens |>
+  mutate(lema = lematizar(palabra))
+
+lematizado |>
+  print(n = Inf)
+
+# 7. Cobertura sobre un texto -------------------------------------------------
+
+lematizado |>
+  summarise(
+    tokens = n(),
+    cubiertos = sum(palabra %in% tabla_lemas$forma),
+    cobertura = scales::percent(cubiertos / tokens)
+  )
+
+lematizado |>
+  cobertura(palabra)
