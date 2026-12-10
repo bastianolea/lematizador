@@ -1,0 +1,8 @@
+# Package index
+
+## All functions
+
+- [`cobertura()`](https://bastianolea.github.io/lematizador/reference/cobertura.md)
+  : Cobertura del diccionario de lemas
+- [`lematizar()`](https://bastianolea.github.io/lematizador/reference/lematizar.md)
+  : Lematiza un vector de palabras
