@@ -3,7 +3,7 @@ pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
   articles/lematizar_tesis: lematizar_tesis.html
-last_built: 2026-12-10T15:23Z
+last_built: 2026-12-10T15:38Z
 urls:
   reference: https://bastianolea.github.io/lematizador/reference
   article: https://bastianolea.github.io/lematizador/articles

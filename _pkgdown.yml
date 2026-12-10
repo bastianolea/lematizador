@@ -6,8 +6,6 @@ template:
   theme: zenburn
   bslib:
     primary: "#965454"
-project:
-  render: ['*.qmd']
 
 authors:
   "Bastián Olea Herrera":
