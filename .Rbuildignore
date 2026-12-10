@@ -9,4 +9,4 @@
 .agents.md
 readme.qmd
 ^vignettes/articles$
-diseño/*
+hex/*
