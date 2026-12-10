@@ -1,8 +1,9 @@
 pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
-articles: {}
-last_built: 2026-12-10T14:57Z
+articles:
+  articles/lematizar_tesis: lematizar_tesis.html
+last_built: 2026-12-10T15:55Z
 urls:
   reference: https://bastianolea.github.io/lematizador/reference
   article: https://bastianolea.github.io/lematizador/articles
