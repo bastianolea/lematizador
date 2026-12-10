@@ -5,13 +5,13 @@ Calcula cuántos tokens de una columna o vector aparecen como `forma` en
 Acepta un vector de caracteres o un *dataframe* con una palabra por
 fila.
 
-## Usage
+## Uso
 
 ``` r
 cobertura(lematizado, columna)
 ```
 
-## Arguments
+## Argumentos
 
 - lematizado:
 
@@ -22,12 +22,12 @@ cobertura(lematizado, columna)
   Columna con las palabras, sin comillas (por ejemplo, `palabra`). Solo
   se usa si `lematizado` es un *dataframe*.
 
-## Value
+## Valor
 
 Tabla que reporta la cantidad de filas, las palabras presentes en
 `diccionario`, y su proporción de cobertura.
 
-## Examples
+## Ejemplos
 
 ``` r
 cobertura(c("comimos", "riquísimas", "sopaipillas"))

@@ -5,13 +5,13 @@ Tabla de pares forma-lema usada por
 Cada fila es un posible lema para una forma; una forma ambigua tiene
 varias filas, ordenadas de más a menos probable.
 
-## Usage
+## Uso
 
 ``` r
 diccionario
 ```
 
-## Format
+## Formato
 
 Un tibble con 937.366 filas y 6 columnas:
 
@@ -40,7 +40,7 @@ Un tibble con 937.366 filas y 6 columnas:
 
   Número de lemas candidatos para la forma.
 
-## Source
+## Fuente
 
 Construido en `data-raw/diccionario.R` a partir de un diccionario de
 acepciones y de los listados de formas y lemas de Wordkers.

@@ -2,13 +2,13 @@
 
 Lematiza un vector de palabras
 
-## Usage
+## Uso
 
 ``` r
 lematizar(palabras, desconocidas = "original")
 ```
 
-## Arguments
+## Argumentos
 
 - palabras:
 
@@ -19,11 +19,11 @@ lematizar(palabras, desconocidas = "original")
   Qué devolver para palabras que no están en la tabla: `"original"` (la
   palabra tal cual, en minúsculas) o `"NA"`.
 
-## Value
+## Valor
 
 Vector de palabras lematizadas
 
-## Examples
+## Ejemplos
 
 ``` r
 # lematizar(c("ciencias", "sociales", "maravillosas"))

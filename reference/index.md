@@ -1,6 +1,6 @@
-# Package index
+# Índice del paquete
 
-## All functions
+## Todas las funciones
 
 - [`cobertura()`](https://bastianolea.github.io/lematizador/reference/cobertura.md)
   : Cobertura del diccionario de lemas
