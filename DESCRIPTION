@@ -1,6 +1,6 @@
 Package: lematizador
 Title: Lematizador para el español
-Version: 0.1
+Version: 0.2
 Authors@R: 
     person("Bastián", "Olea Herrera", , "bastianolea@gmail.com", role = c("aut", "cre"),
              comment = c(url = "https://bastianolea.rbind.io",
@@ -12,6 +12,7 @@ Roxygen: list(markdown = TRUE)
 Suggests: 
     stopwords,
     testthat (>= 3.0.0),
+    tidytext,
     yyjsonr
 Depends: 
     R (>= 3.5)
@@ -23,9 +24,6 @@ Imports:
     stringr
 Config/roxygen2/version: 8.1.1
 Config/testthat/edition: 3
-VignetteBuilder: 
-    knitr,
-    quarto
 Config/Needs/website: quarto, rmarkdown
 URL: https://github.com/bastianolea/lematizador, https://bastianolea.github.io/lematizador/
 BugReports: https://github.com/bastianolea/lematizador/issues
