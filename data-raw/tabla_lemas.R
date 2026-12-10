@@ -1,4 +1,4 @@
-# construye tabla_lemas (forma -> lema, con candidatos ordenados) y la guarda en data/
+# construye la tabla usada como diccionario y la guarda en data/
 
 # paquetes ----
 library(tidyverse)

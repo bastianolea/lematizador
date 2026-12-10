@@ -5,139 +5,141 @@ format:
     preserve-yaml: false
 ---
 
-## Lematizador
+```{r}
+#| include: false
+library(lematizador)
+```
 
-Este paquete implementa un lematizador sencillo de palabras del castellano, basándose en los [diccionarios](https://datos.wordkers.com/formas/) de [Wordkers](https://wordkers.com), quienes también disponibilizan [una API que lematiza palabras](https://apifront.wordkers.com/#morfologia-lematizar), además de [muchas más APIs sobre palabras del español y más](https://apifront.wordkers.com).
+# Lematizador
+
+Un lematizador sencillo para el español en R: la función `lematizar()` convierte una palabra (por ejemplo, *fueron*) y en su _lema_ (*ser*).
+
+La **lematización** es el proceso de reducir una palabra _flexionada_ o _conjugada_ a su forma base, o _lema_, que es la forma que aparece como entrada en un diccionario. Sirve para **agrupar todas las formas de una misma palabra.**
+
+El funcionamiento se basa en los [diccionarios de Wordkers](https://datos.wordkers.com/formas/) (CC BY 4.0). Wordkers también ofrece [una API para lematizar](https://apifront.wordkers.com/#morfologia-lematizar) y [muchas otras sobre el español](https://apifront.wordkers.com).
+
+## Ejemplos
+
+```{r}
+library(lematizador)
+```
+
+Los verbos se reducen al infinitivo:
+
+```{r}
+lematizar("comiendo")
+```
+
+Los plurales se convierten en singulares:
+
+```{r}
+lematizar("gatos")
+```
+
+Las formas verbales no personales en participio:
+
+```{r}
+lematizar("dicho")
+```
+
+Reducir los superlativos:
+
+```{r}
+lematizar("riquísimo")
+```
 
 
-# 2. Una palabra --------------------------------------------------------------
+## Instalación
 
-https://ciudadseva.com/texto/150-000-000/
+```r
+# install.packages("pak")
+pak::pak("bastianolea/lematizador")
+```
 
+Luego carga el paquete en R para usarlo:
+
+```{r}
+library(lematizador)
+```
+
+## Uso del lematizador
+
+### Lematizar una palabra
+
+```{r}
 lematizar("fueron")
+```
 
+### Varias palabras
 
-# 3. Varias palabras ----------------------------------------------------------
+`lematizar()` trabaja con vectores:
 
+```{r}
 lematizar(c("decidieron", "pobladores", "casas", "pertenecían"))
+```
 
-# Ignora mayúsculas y espacios; conserva los NA
-lematizar(c("Fueron", "  Días ", NA))
+La función limpia mayúsculas y espacios sobrantes, y los `NA` se conservan:
 
+```{r}
+lematizar(c("Fueron", "  Días ", NA, "HORRIBLES"))
+```
 
-# 4. Palabras desconocidas ----------------------------------------------------
+### Palabras desconocidas
 
-palabras <- c("comieron", "xyzzy")
+Si una palabra no está en la tabla, recibes un aviso. Por defecto se devuelve la palabra original (en minúsculas):
 
-# Por defecto se devuelve la palabra original
-lematizar(palabras)
+```{r}
+lematizar(c("comieron", "sopaipletos"))
+```
 
-# O NA, para detectar lo que no se pudo lematizar
-lematizar(palabras, tabla_lemas, desconocidas = "NA")
+### Lematizar un texto
 
-# 6. Lematizar un texto -------------------------------------------------------
+Para lematizar las palabras de un corpus de texto, primero hay que separarlo en palabras o _tokens_ con paquetes como [`tidytext`](https://juliasilge.github.io/tidytext/)). El texto es un extracto del [poema *150.000.000*, de Vladimir Mayakovski](https://ciudadseva.com/texto/150-000-000/).
 
+```{r}
+#| message: false
+library(dplyr)
 library(tidytext)
 library(stopwords)
 
-texto <- "Arrasadas los vestigios,
-un mito nuevo se impondrá en el mundo.
-Romperemos con el pie la barrera del tiempo.
-Miles de arcoiris colorearán el cielo.
-En un mundo nuevo se abrirán
-las rosas y los sueños ensuciados por las rimas.
-Todo estará hecho
-para el placer
-de los niños grandes que somos.
-Inventaremos
-rosas nuevas,
-rosas de capitales con pétalos de plazas."
+texto <- "Arrasados los vestigios,
+          un mito nuevo se impondrá en el mundo.
+          Romperemos con el pie la barrera del tiempo.
+          Miles de arcoiris colorearán el cielo.
+          En un mundo nuevo se abrirán
+          las rosas y los sueños ensuciados por las rimas.
+          Todo estará hecho
+          para el placer
+          de los niños grandes que somos.
+          Inventaremos
+          rosas nuevas,
+          rosas de capitales con pétalos de plazas."
 
-tokens <- tibble(texto) |>
-  unnest_tokens(
-    input = texto,
-    output = palabra,
-    token = "words"
-  ) |>
-  filter_out(palabra %in% stopwords("spanish"))
-
-lematizado <- tokens |>
-  dplyr::mutate(lema = lematizar(palabra))
-
-lematizado |>
-  print(n = Inf)
-
-# Lemas más frecuentes
-lematizado |>
-  dplyr::count(lema, sort = TRUE)
-
-
-# ejemplo 2 ----
-
-texto <- "Y cuando el país iba a quedar sin aliento
-—cortado por el hambre—
-entonces,
-blandiendo el ariete hidráulico de los trenes,
-el transporte se puso en marcha.
-Las locomotoras, con su blanca barba al viento,
-combaten, el hambre cede,
-y los trenes cargados de trigo,
-empezaron a pasar por encima de su cuerpo,
-comiéndose los restos."
-
-tokens <- tibble(texto) |>
-  unnest_tokens(
-    input = texto,
-    output = palabra,
-    token = "words"
-  ) |>
-  filter_out(palabra %in% stopwords("spanish"))
-
-lematizado <- tokens |>
+lematizado <- tibble(texto) |>
+  unnest_tokens(output = palabra, input = texto) |>
+  filter(!palabra %in% stopwords("spanish")) |>
   mutate(lema = lematizar(palabra))
 
+lematizado
+```
+
+Con las palabras lematizadas, ahora distintas inflexiones o conjugaciones de palabras se habrán reducido a su _lema_, y por ende los conteos de palabras serán más representativos. En este ejemplo, las palabras _nuevo_ y _nueva_ se colapsan en _nuevo:_
+
+```{r}
 lematizado |>
-  print(n = Inf)
+  count(lema, sort = TRUE)
+```
 
+### Cobertura
 
-texto <- "Hoy
-a la vista de todos obraremos milagros,
-nuestros propios milagros.
-Nos encabritamos
-si en tu nombre
-hay que batallar
-en medio del humo en el fragor del turno.
-Nuestras hazañas
-serán más difíciles que las del Creador
-que llenaba
-de cosas el vacío.
-No sólo tenemos que construir con imaginación nueva,
-sino también dinamitar lo viejo.
-¡Sed, danos de beber! ¡Hambre, aliméntanos! Ya es hora
-de llevar el cuerpo al combate."
+Para verificar cuántas palabras podría lematizar el diccionario, usa la función `cobertura()` indicando la columna con las palabras, o el vector de palabras:
 
-tokens <- tibble(texto) |>
-  unnest_tokens(
-    input = texto,
-    output = palabra,
-    token = "words"
-  ) |>
-  filter_out(palabra %in% stopwords("spanish"))
-
-lematizado <- tokens |>
-  mutate(lema = lematizar(palabra))
-
-lematizado |>
-  print(n = Inf)
-
-# 7. Cobertura sobre un texto -------------------------------------------------
-
-lematizado |>
-  summarise(
-    tokens = n(),
-    cubiertos = sum(palabra %in% tabla_lemas$forma),
-    cobertura = scales::percent(cubiertos / tokens)
-  )
-
+```{r}
 lematizado |>
   cobertura(palabra)
+```
+
+
+## Fuentes
+
+El diccionario de lemas y formas del castellano proviene de [Wordkers](https://wordkers.com), quienes solidariamente proveen su trabajo bajo licencia [Creative Commons](https://creativecommons.org/licenses/by/4.0/deed.es), la cual reproducimos en este proyecto.

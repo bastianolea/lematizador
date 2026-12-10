@@ -2,28 +2,25 @@
 % Please edit documentation in R/cobertura.R
 \name{cobertura}
 \alias{cobertura}
-\title{Cobertura de la tabla de lemas}
+\title{Cobertura del diccionario de lemas}
 \usage{
 cobertura(lematizado, columna)
 }
 \arguments{
-\item{lematizado}{Data frame con los tokens.}
+\item{lematizado}{Vector de caracteres o \emph{dataframe} con una palabra por fila.}
 
-\item{columna}{Columna de \code{lematizado} con las palabras, sin comillas
-(por ejemplo, \code{palabra}).}
+\item{columna}{Columna con las palabras, sin comillas
+(por ejemplo, \code{palabra}). Solo se usa si \code{lematizado} es un \emph{dataframe}.}
 }
 \value{
-Un tibble de una fila con \code{tokens} (número de filas),
-\code{cubiertos} (tokens presentes en \code{tabla_lemas$forma}) y \code{cobertura}
-(proporción de cubiertos, como texto en porcentaje).
+Tabla que reporta la cantidad de filas, las palabras presentes en \code{tabla_lemas}, y su proporción de cobertura.
 }
 \description{
-Calcula cuántos tokens de una columna aparecen como \code{forma} en
-\code{tabla_lemas}, es decir, cuántos puede lematizar el paquete.
+Calcula cuántos tokens de una columna o vector aparecen como \code{forma} en
+\code{tabla_lemas}, es decir, cuántas palabras puede lematizar el paquete.
+Acepta un vector de caracteres o un \emph{dataframe} con una palabra por fila.
 }
 \examples{
-\dontrun{
-lematizado |>
-  cobertura(palabra)
-}
+cobertura(c("comimos", "riquísimas", "sopaipillas"))
+
 }

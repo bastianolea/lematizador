@@ -1,11 +1,12 @@
 Package: lematizador
-Title: What the Package Does (One Line, Title Case)
-Version: 0.0.0.9000
+Title: Lematizador para el español
+Version: 0.1
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
+    person("Bastián", "Olea Herrera", , "bastianolea@gmail.com", role = c("aut", "cre"),
+             comment = c(url = "https://bastianolea.rbind.io",
+                         ORCID = "0000-0001-6541-0367"))
+Description: Un lematizador sencillo para el español en R, que permite convertir palabras flexionadas o conjugadas a sus formas básicas.
+License: CC BY 4.0
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests: 
@@ -21,3 +22,7 @@ Imports:
     stringr
 Config/roxygen2/version: 8.1.1
 Config/testthat/edition: 3
+VignetteBuilder: 
+    knitr,
+    quarto
+Config/Needs/website: quarto, rmarkdown
