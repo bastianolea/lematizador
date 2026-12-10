@@ -27,3 +27,5 @@ VignetteBuilder:
     knitr,
     quarto
 Config/Needs/website: quarto, rmarkdown
+URL: https://github.com/bastianolea/lematizador
+BugReports: https://github.com/bastianolea/lematizador/issues
