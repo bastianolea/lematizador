@@ -10,8 +10,10 @@ License: CC BY 4.0
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests: 
+    pdftools,
     stopwords,
     testthat (>= 3.0.0),
+    tictoc,
     tidytext,
     yyjsonr
 Depends: 
