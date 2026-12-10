@@ -42,8 +42,31 @@ test_that("avisa de las palabras sin lema, separadas por comas", {
   expect_warning(lematizar(c("casas", "xyzqw", "abcde")), "2 palabras")
 })
 
+test_that("avisa de las palabras sin lema pero las abrevia cuando son demasiadas", {
+  palabras <- c(
+    "xyzqw",
+    "qwrtz",
+    "plmnk",
+    "zxcvb",
+    "jkhgf",
+    "bnmrt",
+    "wqxzl",
+    "vbtrk",
+    "gfdsy",
+    "hjkqp",
+    "asadsdssa",
+    "dsfdfusdh",
+    "ireueut",
+    "cjvkcjv"
+  )
+  expect_warning(lematizar(rep(palabras, 2)), "más")
+})
+
 test_that("el aviso no repite palabras y usa singular", {
-  expect_warning(lematizar(c("xyzqw", "XYZQW ", "xyzqw")), "1 palabra sin lema: xyzqw")
+  expect_warning(
+    lematizar(c("xyzqw", "XYZQW ", "xyzqw")),
+    "1 palabra sin lema: xyzqw"
+  )
 })
 
 test_that("avisa también con desconocidas = 'NA'", {

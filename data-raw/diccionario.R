@@ -65,7 +65,7 @@ identidad <- tibble(
 
 # tabla final ----
 # une las tres fuentes, colapsa pares repetidos y ordena los candidatos por forma
-tabla_lemas <- bind_rows(usa, formas_wordkers, identidad) |>
+diccionario <- bind_rows(usa, formas_wordkers, identidad) |>
   summarise(n_usa = sum(n_usa, na.rm = TRUE), .by = c(forma, lema)) |>
   left_join(n_acepciones, by = "lema") |>
   mutate(
@@ -75,4 +75,4 @@ tabla_lemas <- bind_rows(usa, formas_wordkers, identidad) |>
   add_count(forma, name = "n_alternativas") |>
   arrange(forma, desc(n_usa), desc(n_acepciones), desc(en_lemas), lema)
 
-use_data(tabla_lemas, overwrite = TRUE)
+use_data(diccionario, overwrite = TRUE)

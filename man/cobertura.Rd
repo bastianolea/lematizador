@@ -13,11 +13,11 @@ cobertura(lematizado, columna)
 (por ejemplo, \code{palabra}). Solo se usa si \code{lematizado} es un \emph{dataframe}.}
 }
 \value{
-Tabla que reporta la cantidad de filas, las palabras presentes en \code{tabla_lemas}, y su proporción de cobertura.
+Tabla que reporta la cantidad de filas, las palabras presentes en \code{diccionario}, y su proporción de cobertura.
 }
 \description{
 Calcula cuántos tokens de una columna o vector aparecen como \code{forma} en
-\code{tabla_lemas}, es decir, cuántas palabras puede lematizar el paquete.
+\code{diccionario}, es decir, cuántas palabras puede lematizar el paquete.
 Acepta un vector de caracteres o un \emph{dataframe} con una palabra por fila.
 }
 \examples{

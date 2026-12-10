@@ -3,6 +3,8 @@ format:
   gfm:
     output-file: README.md
     preserve-yaml: false
+editor_options: 
+  chunk_output_type: console
 ---
 
 ```{r}
@@ -139,6 +141,72 @@ lematizado |>
   cobertura(palabra)
 ```
 
+
+# Velocidad
+
+Para probar la velocidad de la lematización en R, cargaremos, descargaremos un documento PDF desde internet (mi [tesis de postgrado en Sociología](https://bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/)) de más de 100 páginas y lo leeremos en R con [`pdftools`](https://docs.ropensci.org/pdftools/):
+
+```{r}
+#| message: false
+
+# archivo pdf a descargar
+url <- "https://www.bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/tesis_magister_bastian_olea_estigmatizacion_gordura_salud_apariencia.pdf"
+
+# descargar en archivo temporal
+archivo <- tempfile(fileext = ".pdf")
+download.file(url, archivo)
+
+# cargar pdf
+library(pdftools)
+textos <- pdf_text(archivo)
+
+library(stringr)
+
+# limpiar páginas
+documento <- tibble(cuerpo = textos) |> 
+  mutate(pagina = 1:n()) |> 
+  filter(pagina > 5  & pagina < 84) |> 
+  # unir palabras cortadas con guiones
+  mutate(cuerpo = str_remove_all(cuerpo, "-\n"))
+
+documento
+```
+
+Ahora que tenemos un _dataframe_ con texto (separado en páginas), _tokenizaremos_ el texto en palabras con [`tidytext`](https://juliasilge.github.io/tidytext/), eliminando las _stopwords_ o palabras vacías con el paquete [`stopwords`](https://cran.r-project.org/web/packages/stopwords/readme/README.html):
+
+```{r}
+library(dplyr)
+library(tidytext)
+library(stopwords)
+
+# tokenizar a palabras
+palabras <- documento |> 
+  unnest_tokens(input = cuerpo,
+                output = palabra, 
+                token = "words") |> 
+  # filtrar stopwords
+  filter_out(palabra %in% stopwords("spanish")) |> 
+  filter(nchar(palabra) > 3)
+
+palabras
+```
+
+Ahora tenemos un corpus de `{r} nrow(palabras)` palabras, que lematizaremos con la función `lematizar()`:
+
+```{r}
+library(tictoc)
+
+tic(paste("lematizando", nrow(palabras), "palabras"))
+lematizada <- palabras |> 
+  mutate(lema = lematizar(palabra))
+
+toc()
+
+lematizada |> 
+  filter(palabra != lema)
+```
+
+La operación tarda cerca de 0,1 segundo!
 
 ## Fuentes
 

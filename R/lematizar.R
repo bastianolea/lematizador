@@ -17,17 +17,24 @@ lematizar <- function(
     stringr::str_trim() |>
     stringr::str_to_lower()
 
-  lemas <- lematizador::tabla_lemas$lema[match(
+  lemas <- lematizador::diccionario$lema[match(
     limpias,
-    lematizador::tabla_lemas$forma
+    lematizador::diccionario$forma
   )]
 
   sin_lema <- is.na(lemas) & !is.na(limpias)
   if (any(sin_lema)) {
     no_encontradas <- unique(limpias[sin_lema])
-    cli::cli_warn(
-      "{length(no_encontradas)} palabra{?s} sin lema: {paste(no_encontradas, collapse = ', ')}"
-    )
+
+    if (length(no_encontradas) < 10) {
+      cli::cli_warn(
+        "{length(no_encontradas)} palabra{?s} sin lema: {paste(no_encontradas, collapse = ', ')}"
+      )
+    } else {
+      cli::cli_warn(
+        "{length(no_encontradas)} palabra{?s} sin lema: {paste(no_encontradas[1:10], collapse = ', ')} y {length(no_encontradas)-10} más."
+      )
+    }
   }
 
   if (desconocidas == "original") {
