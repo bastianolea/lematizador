@@ -299,67 +299,13 @@ lematizada <- palabras |>
     ℹ In argument: `lema = lematizar(palabra)`.
     Caused by warning:
     ! 437 palabras sin lema: allon, 1982, carr, friedman, 2005, dejong, 1980, garner,
-    puhl, heuer, 2009, 1984, rothblum, 1992, sobal, stunkard, 1989, indeseabilidad,
-    crandall, 1994, goode, preissler, 1983, 2018, ritenbaugh, 1991, 1985, eller,
-    2014, falkner, 1999, kilbourne, kwan, fackler, 2008, brownell, 2001, 2003,
-    weinstein, 2017, socioculturalmente, goffman, 1990, cahnman, 1968, hahn, 1988,
-    conrad, schneider, 1992a, ratner, desacreditante, kurzban, leary, 2004,
-    desacreditantes, 1990a, douglas, shepard, 1998, sociohistóricamente, crocker,
-    maranto, stenoien, 2000, townsend, 1995, roehling, 2007, solovay, energici,
-    kushner, foster, annis, hrabosky, 2002, haines, halpern, carpenter, sjöberg,
-    nilsson, leppert, eisenberg, shalley, 2012, atribuyen1, delgadas2, 2006, gard,
-    2005b, ernsberger, gaesser, lebesco, jeffreys, chernin, 1993, bartky,
-    sociodiscursiva, whetten, charmaz, belgrave, glaser, 1967, corbin, wolfswinkel,
-    furtmueller, wilderom, 2013, papers, inves, tigación, rela, cionados, térmi,
-    satu, gorías, bonner, francis, giacoman, 2010, drewnowski, wann, jutel,
-    ettorre, medicalizante, fikkan, 2016, 1997, valenzuela, aphramor, burgard,
-    2011, patologizante, piñeyro, guthman, dupuis, 2005a, susie, orbach, blood,
-    beattie, gadez, 2015, wooley, 1979, sigelman, klaczynski, crenshaw,
-    oposicionales, ralidades, sociodiscursivamente, embodiment, cregan, shilling,
-    zandra, pedraza, deleuze, guattari, onto, párr, lupton, 2003a, foucault, 1977b,
-    sinórganos, valentine, jorquera, astorga, bourdieu, habitus, gremillion,
-    pierre, maurice, merleau, ponty, jacqueline, urla, jennifer, terry, bryan,
-    simone, beauvoir, 1953, butler, brush, prediscursiva, 2002c, donna, haraway,
-    1987, sobreescribirlo, chris, 2003b, 1963, breton, semiotizaciones, 2002b,
-    bover, ebert, simmel, interaccionales, 2002a, reconocibilidad, 1977a, scott,
-    rabinow, dotándonos, fairclough, wodak, meyer, barreiro, pedraz, carolan, 1974,
-    scribano, sobrecorporeizadas, braidotti, mijaíl, bajtín, elliott,
-    gubernamentalidad, categorialmente, charlene, elliot, samantha, 1978, erving,
-    1959, 1990b, scri, categorizarlo, disponiéndolos, 1964, 1962, reischer, alcoff,
-    kate, coleman, bieger, etcoff, kitaro, colebrook, santayana, 1896, secc,
-    tatarkiewicz, 1972, mothersill, jessop, 1932, paración, lorand, dición, seller,
-    fallon, heinberg, influencers, tovée, 2010a, rebecca, mónica, lauren, berlant,
-    satisfac, ción, figueroa, byung, chul, statu, atrevi, inconsumible, nguyen,
-    harris, regan, 1996, teachman, kuipers, giselinde, alemany, velasco, marika,
-    tiggemann, ibíd, estéticovisual, vonderen, kinnally, kent, 2010b, featherstone,
-    tischner, malson, wiseman, donaghue, clemitshaw, nutter, balsamo, generizadas,
-    heteronormada, ginoide, schiebinger, connell, brannon, 1976, transgredería,
-    enactar, reenactar, generizados, heteronormados, hipervisibilidad, gailey,
-    panopticistas, 2555, gimlin, trautner, configurándolo, susan, nichter, pippa,
-    normalizable, posibi, lidades, disatisfacción, allison, moriarty, dion,
-    martinez, sociodiscursivos, clasificándola, menéndez, caracte, rísticas,
-    treacher, coelho, wiese, maroney, golub, schwartz, frank, nettleton,
-    gustafsson, adscribiéndole, posicionándolo, categorizándolo, reinterpretándolo,
-    determinándolas, apropiándoselos, determinarlas, ificada, bennet,
-    rearticulándolos, 1992b, irving, 1975, reterritorializados, boero, clarke,
-    freidson, 1970, osborne, shildrick, elias, castiel, álvarez, dardet, o’brien,
-    1977, sparke, wiest, wyatt, conductualmente, hartley, lawrence, bury,
-    interaccionismo, 2268, cheryl, thung, meier, 1981, sintomatización,
-    patologizantes, illich, howard, becker, otrorizados, nelkin, davies,
-    incurrencia, levenstein, cheek, robertson, deborah, otroriza, enactadas,
-    interviniéndolos, tecnocientíficamente, interaccionalmente, evalua, tivos,
-    talk, virilio, markula, biopedagogías, dotándolos, recha, instruyéndolos,
-    halse, hewitt, biopolítico, biociudadanos, christine, biociudadanía,
-    biociudadano, internalizarlas, bernamentalidad, stoler, hamann, petersen,
-    freund, fisher, normalizarlos, anclarlas, desiciones, besco, kristeva, noyo,
-    otrorizada, reterritorialización, determinarlos, culpabilizante, forclusión,
-    le’a, estructurándolos, žižek, insegurizadas, inter, calbuco
+    puhl, heuer y 427 más.
 
 ``` r
 toc()
 ```
 
-    lematizando 15214 palabras: 0.119 sec elapsed
+    lematizando 15214 palabras: 0.104 sec elapsed
 
 ``` r
 lematizada |> 
