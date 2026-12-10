@@ -12,12 +12,12 @@ Source:
 [`DESCRIPTION`](https://github.com/bastianolea/lematizador/blob/main/DESCRIPTION)
 
 Olea Herrera B (2026). *lematizador: Lematizador para el español*. R
-package version 0.1, <https://github.com/bastianolea/lematizador>.
+package version 0.2, <https://github.com/bastianolea/lematizador>.
 
     @Manual{,
       title = {lematizador: Lematizador para el español},
       author = {Bastián {Olea Herrera}},
       year = {2026},
-      note = {R package version 0.1},
+      note = {R package version 0.2},
       url = {https://github.com/bastianolea/lematizador},
     }
