@@ -1,0 +1,99 @@
+---
+title: "Ejemplo con un documento"
+description: "Lematización en R de decenas de miles de palabras desde un documento PDF en castellano"
+---
+
+Para probar un uso real de lematización en R, descargaremos un documento PDF desde internet (mi [tesis de postgrado en Sociología](https://bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/)) de más de 100 páginas y lo leeremos en R con [`pdftools`](https://docs.ropensci.org/pdftools/):
+
+```{r}
+#| eval: false
+
+# archivo pdf a descargar
+url <- "https://www.bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/tesis_magister_bastian_olea_estigmatizacion_gordura_salud_apariencia.pdf"
+
+# descargar en archivo temporal
+archivo <- tempfile(fileext = ".pdf")
+download.file(url, archivo)
+```
+
+```{r}
+#| echo: false
+
+archivo <- "tesis_magister_bastian_olea_estigmatizacion_gordura_salud_apariencia.pdf"
+```
+
+```{r}
+#| message: false
+# cargar pdf
+library(pdftools)
+textos <- pdf_text(archivo)
+```
+
+Con el documento cargado, podemos, por ejemplo, explorar una página:
+
+```{r}
+library(stringr)
+
+# textos[8]
+# textos[73]
+textos[81] |> 
+  str_remove_all("-\n") |> 
+  str_wrap(64) |> 
+  str_trunc(1024) |> 
+  cat()
+```
+Ahora organizamos el documento por páginas dentro de un _dataframe_ y excluímos los índices y páginas de referencias.
+
+```{r}
+#| message: false
+
+library(dplyr)
+library(stringr)
+
+# limpiar páginas
+documento <- tibble(cuerpo = textos) |> 
+  mutate(pagina = 1:n()) |> 
+  filter(pagina >= 5  & pagina < 84) |> 
+  # unir palabras cortadas con guiones
+  mutate(cuerpo = str_remove_all(cuerpo, "-\n"))
+
+documento
+```
+
+Ahora que tenemos un _dataframe_ con texto (separado en páginas), _tokenizaremos_ el texto en palabras con [`tidytext`](https://juliasilge.github.io/tidytext/), eliminando las _stopwords_ o palabras vacías con el paquete [`stopwords`](https://cran.r-project.org/web/packages/stopwords/readme/README.html):
+
+```{r}
+library(tidytext)
+library(stopwords)
+
+# tokenizar a palabras
+palabras <- documento |> 
+  unnest_tokens(input = cuerpo,
+                output = palabra, 
+                token = "words") |> 
+  # filtrar stopwords
+  filter_out(palabra %in% stopwords("spanish")) |> 
+  filter(nchar(palabra) > 3)
+
+palabras
+```
+
+Ahora tenemos un corpus de `{r} nrow(palabras)` palabras, de las cuales `{r} length(unique(palabras$palabra))` son únicas. Lematizamos las palabras con la función `lematizar()`:
+
+```{r}
+library(lematizador)
+library(tictoc)
+
+tic(paste("lematizando", nrow(palabras), "palabras"))
+lematizada <- palabras |> 
+  mutate(lema = lematizar(palabra))
+
+toc()
+
+lematizada |> 
+  filter(palabra != lema)
+```
+
+La operación tarda cerca de 0,1 segundo! 
+
+Ahora el corpus lematizado tiene `{r} length(unique(lematizada$lema))` palabras únicas versus las `{r} length(unique(palabras$palabra))` palabras originales.

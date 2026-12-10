@@ -8,3 +8,4 @@
 ^\.github$
 .agents.md
 readme.qmd
+^vignettes/articles$
