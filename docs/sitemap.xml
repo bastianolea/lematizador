@@ -1,11 +1,12 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
-<url><loc>/404.html</loc></url>
-<url><loc>/LICENSE.html</loc></url>
-<url><loc>/agents.html</loc></url>
-<url><loc>/authors.html</loc></url>
-<url><loc>/index.html</loc></url>
-<url><loc>/reference/cobertura.html</loc></url>
-<url><loc>/reference/index.html</loc></url>
-<url><loc>/reference/lematizar.html</loc></url>
+<url><loc>https://bastianolea.github.io/lematizador/404.html</loc></url>
+<url><loc>https://bastianolea.github.io/lematizador/LICENSE.html</loc></url>
+<url><loc>https://bastianolea.github.io/lematizador/agents.html</loc></url>
+<url><loc>https://bastianolea.github.io/lematizador/authors.html</loc></url>
+<url><loc>https://bastianolea.github.io/lematizador/index.html</loc></url>
+<url><loc>https://bastianolea.github.io/lematizador/reference/cobertura.html</loc></url>
+<url><loc>https://bastianolea.github.io/lematizador/reference/diccionario.html</loc></url>
+<url><loc>https://bastianolea.github.io/lematizador/reference/index.html</loc></url>
+<url><loc>https://bastianolea.github.io/lematizador/reference/lematizar.html</loc></url>
 </urlset>
 

@@ -3,7 +3,8 @@
 # Lematizador
 
 Un lematizador sencillo para el español en R: la función `lematizar()`
-convierte una palabra (por ejemplo, *fueron*) y en su *lema* (*ser*).
+convierte una o varias palabras (por ejemplo, *fueron*) en su *lema*
+(*ser*).
 
 La **lematización** es el proceso de reducir una palabra *flexionada* o
 *conjugada* a su forma base, o *lema*, que es la forma que aparece como
@@ -11,16 +12,14 @@ entrada en un diccionario. Sirve para **agrupar todas las formas de una
 misma palabra.**
 
 El funcionamiento se basa en los [diccionarios de
-Wordkers](https://datos.wordkers.com/formas/) (CC BY 4.0). Wordkers
-también ofrece [una API para
-lematizar](https://apifront.wordkers.com/#morfologia-lematizar) y
-[muchas otras sobre el español](https://apifront.wordkers.com).
+Wordkers](https://datos.wordkers.com/formas/) (CC BY 4.0), procesados en
+R y usados para buscar los lemas de cada palabra. Wordkers también
+ofrece [una API para
+lematizar](https://apifront.wordkers.com/#morfologia-lematizar) así como
+también [muchas otras APIs sobre léxico, fonética, diccionario,
+morfología, y más](https://apifront.wordkers.com).
 
 ## Ejemplos
-
-``` r
-library(lematizador)
-```
 
 Los verbos se reducen al infinitivo:
 
@@ -38,7 +37,7 @@ lematizar("gatos")
 
     [1] "gato"
 
-Las formas verbales no personales en participio:
+Los participios se reducen al infinitivo:
 
 ``` r
 lematizar("dicho")
@@ -46,7 +45,7 @@ lematizar("dicho")
 
     [1] "decir"
 
-Reducir los superlativos:
+Los superlativos se reducen a su forma base:
 
 ``` r
 lematizar("riquísimo")
@@ -113,7 +112,7 @@ lematizar(c("comieron", "sopaipletos"))
 
 Para lematizar las palabras de un corpus de texto, primero hay que
 separarlo en palabras o *tokens* con paquetes como
-[`tidytext`](https://juliasilge.github.io/tidytext/)). El texto es un
+[`tidytext`](https://juliasilge.github.io/tidytext/). El texto es un
 extracto del [poema *150.000.000*, de Vladimir
 Mayakovski](https://ciudadseva.com/texto/150-000-000/).
 
@@ -199,10 +198,10 @@ lematizado |>
        <int>     <int> <chr>    
     1     32        32 100%     
 
-# Velocidad
+## Velocidad
 
-Para probar la velocidad de la lematización en R, cargaremos,
-descargaremos un documento PDF desde internet (mi [tesis de postgrado en
+Para probar la velocidad de la lematización en R, descargaremos un
+documento PDF desde internet (mi [tesis de postgrado en
 Sociología](https://bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigmatizacion-gordura-salud-apariencia/))
 de más de 100 páginas y lo leeremos en R con
 [`pdftools`](https://docs.ropensci.org/pdftools/):
@@ -214,11 +213,14 @@ url <- "https://www.bastimapache.cl/posts/2019/2019-01-29-tesis-magister-estigma
 # descargar en archivo temporal
 archivo <- tempfile(fileext = ".pdf")
 download.file(url, archivo)
+```
 
+``` r
 # cargar pdf
 library(pdftools)
 textos <- pdf_text(archivo)
 
+library(dplyr)
 library(stringr)
 
 # limpiar páginas
@@ -253,7 +255,6 @@ Ahora que tenemos un *dataframe* con texto (separado en páginas),
 [`stopwords`](https://cran.r-project.org/web/packages/stopwords/readme/README.html):
 
 ``` r
-library(dplyr)
 library(tidytext)
 library(stopwords)
 
@@ -288,6 +289,7 @@ Ahora tenemos un corpus de 15214 palabras, que lematizaremos con la
 función `lematizar()`:
 
 ``` r
+library(lematizador)
 library(tictoc)
 
 tic(paste("lematizando", nrow(palabras), "palabras"))
@@ -305,7 +307,7 @@ lematizada <- palabras |>
 toc()
 ```
 
-    lematizando 15214 palabras: 0.104 sec elapsed
+    lematizando 15214 palabras: 0.111 sec elapsed
 
 ``` r
 lematizada |> 
