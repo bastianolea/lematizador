@@ -203,7 +203,7 @@ Caused by warning:
 <div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/tictoc/man/tic.html" class="external-link">toc</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>lematizando 15346 palabras: 0.884 sec elapsed</code></pre>
+<pre><code>lematizando 15346 palabras: 1.28 sec elapsed</code></pre>
 </div>
 <div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">lematizada</span> <span class="op">|&gt;</span> </span>
@@ -227,6 +227,40 @@ Caused by warning:
 </div>
 <p>La operación tarda cerca de 0,1 segundo!</p>
 <p>Ahora el corpus lematizado tiene 2778 palabras únicas versus las 4260 palabras originales.</p>
+<p>Para ver la utilidad de la lematización en el análisis de texto, comparemos un <strong>conteo de frecuencia de palabras</strong> originales y lematizadas:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">conteo_palabras</span> <span class="op">&lt;-</span> <span class="va">lematizada</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">palabra</span>, name <span class="op">=</span> <span class="st">"n_palabra"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">n_palabra</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">10</span>, <span class="va">n_palabra</span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">conteo_lemas</span> <span class="op">&lt;-</span> <span class="va">lematizada</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/count.html" class="external-link">count</a></span><span class="op">(</span><span class="va">lema</span>, name <span class="op">=</span> <span class="st">"n_lema"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/arrange.html" class="external-link">arrange</a></span><span class="op">(</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/desc.html" class="external-link">desc</a></span><span class="op">(</span><span class="va">n_lema</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
+<span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/slice.html" class="external-link">slice_max</a></span><span class="op">(</span>n <span class="op">=</span> <span class="fl">10</span>, <span class="va">n_lema</span><span class="op">)</span></span>
+<span>  </span>
+<span><span class="co"># unir conteos</span></span>
+<span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_cols.html" class="external-link">bind_cols</a></span><span class="op">(</span></span>
+<span>  <span class="va">conteo_palabras</span>,</span>
+<span>  <span class="va">conteo_lemas</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 4
+   palabra    n_palabra lema         n_lema
+   &lt;chr&gt;          &lt;int&gt; &lt;chr&gt;         &lt;int&gt;
+ 1 cuerpo           266 cuerpo          504
+ 2 cuerpos          238 social          330
+ 3 social           182 gordura         154
+ 4 gordura          154 corporal        151
+ 5 salud            127 gordo           136
+ 6 corporal         117 médico          134
+ 7 sociales         113 salud           127
+ 8 belleza           93 sujeto          116
+ 9 apariencia        83 corporalidad    101
+10 sujetos           81 apariencia       94</code></pre>
+</div>
+</div>
+<p>Con ambos conteos lado a lado, vemos que en ambos la palabra más frecuente es <em>cuerpo</em>, pero en el conteo lematizado se encuentran 504 acepciones de la palabra, mientras que en el conteo normal son sólo 266. Ésto es porque el conteo lematizado considera <em>cuerpo</em> y <em>cuerpos</em> como una sola palabra. Lo mismo ocurre con la palabra <em>sociales</em>, que al lematizarla se vuelve en <em>social</em>, y por eso sube en el conteo de lemas.</p>
 
 
 

@@ -152,7 +152,7 @@ lematizada <- palabras |>
 toc()
 ```
 
-    lematizando 15346 palabras: 0.884 sec elapsed
+    lematizando 15346 palabras: 1.28 sec elapsed
 
 ``` r
 
@@ -179,3 +179,46 @@ La operación tarda cerca de 0,1 segundo!
 
 Ahora el corpus lematizado tiene 2778 palabras únicas versus las 4260
 palabras originales.
+
+Para ver la utilidad de la lematización en el análisis de texto,
+comparemos un **conteo de frecuencia de palabras** originales y
+lematizadas:
+
+``` r
+
+conteo_palabras <- lematizada |> 
+  count(palabra, name = "n_palabra") |> 
+  arrange(desc(n_palabra)) |> 
+  slice_max(n = 10, n_palabra)
+
+conteo_lemas <- lematizada |> 
+  count(lema, name = "n_lema") |> 
+  arrange(desc(n_lema)) |> 
+  slice_max(n = 10, n_lema)
+  
+# unir conteos
+bind_cols(
+  conteo_palabras,
+  conteo_lemas)
+```
+
+    # A tibble: 10 × 4
+       palabra    n_palabra lema         n_lema
+       <chr>          <int> <chr>         <int>
+     1 cuerpo           266 cuerpo          504
+     2 cuerpos          238 social          330
+     3 social           182 gordura         154
+     4 gordura          154 corporal        151
+     5 salud            127 gordo           136
+     6 corporal         117 médico          134
+     7 sociales         113 salud           127
+     8 belleza           93 sujeto          116
+     9 apariencia        83 corporalidad    101
+    10 sujetos           81 apariencia       94
+
+Con ambos conteos lado a lado, vemos que en ambos la palabra más
+frecuente es *cuerpo*, pero en el conteo lematizado se encuentran 504
+acepciones de la palabra, mientras que en el conteo normal son sólo 266.
+Ésto es porque el conteo lematizado considera *cuerpo* y *cuerpos* como
+una sola palabra. Lo mismo ocurre con la palabra *sociales*, que al
+lematizarla se vuelve en *social*, y por eso sube en el conteo de lemas.
