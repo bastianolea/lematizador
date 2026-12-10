@@ -152,7 +152,7 @@ lematizada <- palabras |>
 toc()
 ```
 
-    lematizando 15346 palabras: 1.28 sec elapsed
+    lematizando 15346 palabras: 1.284 sec elapsed
 
 ``` r
 
