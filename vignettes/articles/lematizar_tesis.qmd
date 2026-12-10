@@ -96,4 +96,26 @@ lematizada |>
 
 La operación tarda cerca de 0,1 segundo! 
 
+
 Ahora el corpus lematizado tiene `{r} length(unique(lematizada$lema))` palabras únicas versus las `{r} length(unique(palabras$palabra))` palabras originales.
+
+Para ver la utilidad de la lematización en el análisis de texto, comparemos un **conteo de frecuencia de palabras** originales y lematizadas:
+
+```{r}
+conteo_palabras <- lematizada |> 
+  count(palabra, name = "n_palabra") |> 
+  arrange(desc(n_palabra)) |> 
+  slice_max(n = 10, n_palabra)
+
+conteo_lemas <- lematizada |> 
+  count(lema, name = "n_lema") |> 
+  arrange(desc(n_lema)) |> 
+  slice_max(n = 10, n_lema)
+  
+# unir conteos
+bind_cols(
+  conteo_palabras,
+  conteo_lemas)
+```
+
+Con ambos conteos lado a lado, vemos que en ambos la palabra más frecuente es _cuerpo_, pero en el conteo lematizado se encuentran 504 acepciones de la palabra, mientras que en el conteo normal son sólo 266. Ésto es porque el conteo lematizado considera _cuerpo_ y _cuerpos_ como una sola palabra. Lo mismo ocurre con la palabra _sociales_, que al lematizarla se vuelve en _social_, y por eso sube en el conteo de lemas.

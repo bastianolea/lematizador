@@ -9,7 +9,7 @@ convierte una o varias palabras (por ejemplo, *fueron*) en su *lema*
 La **lematización** es el proceso de reducir una palabra *flexionada* o
 *conjugada* a su forma base, o *lema*, que es la forma que aparece como
 entrada en un diccionario. Sirve para **agrupar todas las formas de una
-misma palabra.**
+misma palabra** o *lexema*.
 
 El funcionamiento se basa en los [diccionarios de
 Wordkers](https://datos.wordkers.com/formas/) (CC BY 4.0), procesados en

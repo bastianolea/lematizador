@@ -16,7 +16,7 @@ library(lematizador)
 
 Un lematizador sencillo para el español en R: la función `lematizar()` convierte una o varias palabras (por ejemplo, *fueron*) en su _lema_ (*ser*).
 
-La **lematización** es el proceso de reducir una palabra _flexionada_ o _conjugada_ a su forma base, o _lema_, que es la forma que aparece como entrada en un diccionario. Sirve para **agrupar todas las formas de una misma palabra.**
+La **lematización** es el proceso de reducir una palabra _flexionada_ o _conjugada_ a su forma base, o _lema_, que es la forma que aparece como entrada en un diccionario. Sirve para **agrupar todas las formas de una misma palabra** o _lexema_.
 
 El funcionamiento se basa en los [diccionarios de Wordkers](https://datos.wordkers.com/formas/) (CC BY 4.0), procesados en R y usados para buscar los lemas de cada palabra. Wordkers también ofrece [una API para lematizar](https://apifront.wordkers.com/#morfologia-lematizar) así como también [muchas otras APIs sobre léxico, fonética, diccionario, morfología, y más ](https://apifront.wordkers.com).
 
